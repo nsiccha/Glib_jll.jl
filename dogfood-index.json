@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/Glib_jll.jl",
+    "ref": "dogfood",
+    "sha": "d0af959084498e49cef3e452cfc2c9bafe87adb9"
+  },
+  "upstream": {
+    "repo": "JuliaBinaryWrappers/Glib_jll.jl",
+    "ref": "main",
+    "sha": "1ca5db9e567ef5545d422a76e657eb4d13ad5508"
+  },
+  "problems": [
+    {
+      "id": "native",
+      "title": "Load Glib with GettextRuntime 1 and libffi 3.8",
+      "summary": "The Glib binary and wrapper need to agree on the new gettext runtime and libffi ABI. The fork supplies 2.90.3+0 for three platforms. General lists 2.90.2+0.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "d0af959084498e49cef3e452cfc2c9bafe87adb9"
+        ],
+        "commits": []
+      },
+      "depends_on": [
+        "nsiccha/Yggdrasil#glib"
+      ],
+      "requires": [],
+      "validation": [
+        {
+          "base": "d0af959084498e49cef3e452cfc2c9bafe87adb9",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load Glib_jll",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "Glib_jll 2.90.3+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "d0af959084498e49cef3e452cfc2c9bafe87adb9",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load Glib_jll",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "Glib_jll 2.90.3+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Repeated in the second graphics project. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
