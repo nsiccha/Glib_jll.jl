@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-12T21:39:34Z",
+  "prepared_at": "2026-12-19T21:36:46Z",
   "line": {
     "repo": "nsiccha/Glib_jll.jl",
     "ref": "dogfood",
-    "sha": "d0af959084498e49cef3e452cfc2c9bafe87adb9"
+    "sha": "a68c6d36e6e2712cf288eb6f7c218f7afdbc2635"
   },
   "upstream": {
     "repo": "JuliaBinaryWrappers/Glib_jll.jl",
     "ref": "main",
-    "sha": "1ca5db9e567ef5545d422a76e657eb4d13ad5508"
+    "sha": "b3cabf7614c99be19025e2df55af3e3d330153d2"
   },
   "problems": [
     {
       "id": "native",
       "title": "Load Glib with GettextRuntime 1 and libffi 3.8",
-      "summary": "The Glib binary and wrapper need to agree on the new gettext runtime and libffi ABI. The fork supplies 2.90.3+0 for three platforms. General lists 2.90.2+0.",
+      "summary": "The Glib binary and wrapper need to agree on the new gettext runtime and libffi ABI. The fork supplies 2.90.3+0 for three platforms, built from the 2.90.2 sources. General lists its own 2.90.3+0, which still requires GettextRuntime 0.22 and Libffi 3.4.",
       "role": "fix",
       "upstream_refs": [],
       "draft": null,
