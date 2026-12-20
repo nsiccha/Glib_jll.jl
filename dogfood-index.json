@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "prepared_at": "2026-12-19T21:36:46Z",
+  "prepared_at": "2026-12-20T00:05:00Z",
   "line": {
     "repo": "nsiccha/Glib_jll.jl",
     "ref": "dogfood",
-    "sha": "a68c6d36e6e2712cf288eb6f7c218f7afdbc2635"
+    "sha": "269ebebfbbbeff3871a3b6beef69a17763c9e224"
   },
   "upstream": {
     "repo": "JuliaBinaryWrappers/Glib_jll.jl",
@@ -15,15 +15,17 @@
     {
       "id": "native",
       "title": "Load Glib with GettextRuntime 1 and libffi 3.8",
-      "summary": "The Glib binary and wrapper need to agree on the new gettext runtime and libffi ABI. The fork supplies 2.90.3+0 for three platforms, built from the 2.90.2 sources. General lists its own 2.90.3+0, which still requires GettextRuntime 0.22 and Libffi 3.4.",
+      "summary": "The Glib binary and wrapper need to agree on the new gettext runtime and libffi ABI. The fork supplies 2.90.301+0 for three platforms, built from the 2.90.3 sources. General lists 2.90.3+0, which still requires GettextRuntime 0.22 and Libffi 3.4.",
       "role": "fix",
       "upstream_refs": [],
       "draft": null,
       "fix": {
         "originals": [
-          "d0af959084498e49cef3e452cfc2c9bafe87adb9"
+          "d0af959084498e49cef3e452cfc2c9bafe87adb9",
+          "269ebebfbbbeff3871a3b6beef69a17763c9e224"
         ],
-        "commits": []
+        "commits": [],
+        "why_together": "The first commit moved the dependencies. The second takes the 2.90.3 sources."
       },
       "depends_on": [
         "nsiccha/Yggdrasil#glib"
@@ -31,26 +33,24 @@
       "requires": [],
       "validation": [
         {
-          "base": "d0af959084498e49cef3e452cfc2c9bafe87adb9",
+          "base": "269ebebfbbbeff3871a3b6beef69a17763c9e224",
           "tests": [
-            "Pkg.precompile with strict=true",
-            "Load Glib_jll",
-            "Compare package tree with Manifest"
+            "Load the rebuilt libraries",
+            "C probes of Glib, HarfBuzz, Cairo and Pango",
+            "CairoMakie charts and text with the old and the new Glib"
           ],
           "result": "passed",
-          "detail": "Glib_jll 2.90.3+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
-          "julia": "1.10.12"
+          "julia": "1.10.12",
+          "detail": "Passed on Linux x86_64 with the published Cairo, HarfBuzz, Pango and Makie forks. The PNG and SVG output is identical to the output with the previous Glib build. The checks used the generated wrapper before its download addresses were set."
         },
         {
-          "base": "d0af959084498e49cef3e452cfc2c9bafe87adb9",
+          "base": "269ebebfbbbeff3871a3b6beef69a17763c9e224",
           "tests": [
-            "Pkg.precompile with strict=true",
-            "Load Glib_jll",
-            "Compare package tree with Manifest"
+            "Exported symbols on three platforms",
+            "Windows imports of Glib, Cairo, HarfBuzz and Pango"
           ],
           "result": "passed",
-          "detail": "Glib_jll 2.90.3+0 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Repeated in the second graphics project. Tested with a patched Julia 1.10.12 build.",
-          "julia": "1.10.12"
+          "detail": "No exported symbol was removed on Linux, macOS or Windows. Every Windows import from Glib, GettextRuntime 1.0.0 and Libffi 3.8 exists, and none names DllMain. The macOS and Windows files were not executed."
         }
       ]
     }
