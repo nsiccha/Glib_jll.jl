@@ -1,25 +1,25 @@
 [[Glib]]
 arch = "aarch64"
-git-tree-sha1 = "822c92cd79f7410af1e5cdc8af66145be128fc43"
+git-tree-sha1 = "8b4b30896a96d3f665f214962c85920e223f5356"
 os = "macos"
 
     [[Glib.download]]
-    sha256 = "8bc9f6f9e418a4467686a0c650c9c2eaf4954b24f84ed5cc5c7b38160f10e134"
-    url = "https://github.com/nsiccha/Glib_jll.jl/releases/download/dogfood-Glib-v2.90.3/Glib.v2.90.3.aarch64-apple-darwin.tar.gz"
+    sha256 = "c54131fbedc9604f1e69e20dec0843001ca4d325790a994728a423237a0692b9"
+    url = "https://github.com/nsiccha/Glib_jll.jl/releases/download/dogfood-Glib-v2.90.301/Glib.v2.90.301.aarch64-apple-darwin.tar.gz"
 [[Glib]]
 arch = "x86_64"
-git-tree-sha1 = "30cf2a323defc54841f655291e398338b380747a"
+git-tree-sha1 = "5311812726c89e12de7d402087d52fd560d49c59"
 libc = "glibc"
 os = "linux"
 
     [[Glib.download]]
-    sha256 = "52b137202b757bf8549ffa1915acb05c6e29d3fb35b754dbb80a9acaed4449a6"
-    url = "https://github.com/nsiccha/Glib_jll.jl/releases/download/dogfood-Glib-v2.90.3/Glib.v2.90.3.x86_64-linux-gnu.tar.gz"
+    sha256 = "11c448782e9d43d3200991a4e43938ca326461132be2243e917590ebdec03d9c"
+    url = "https://github.com/nsiccha/Glib_jll.jl/releases/download/dogfood-Glib-v2.90.301/Glib.v2.90.301.x86_64-linux-gnu.tar.gz"
 [[Glib]]
 arch = "x86_64"
-git-tree-sha1 = "adea6187505b3f8fea880a5ba167c0e3aae084ca"
+git-tree-sha1 = "f37e6bfcbbc91e9f81a6f97b4ebb560f4526e461"
 os = "windows"
 
     [[Glib.download]]
-    sha256 = "965a7618f9b795c3e8ab123dddfa3c47f553aab4f670e0642eb5c3f6cda17f1e"
-    url = "https://github.com/nsiccha/Glib_jll.jl/releases/download/dogfood-Glib-v2.90.3/Glib.v2.90.3.x86_64-w64-mingw32.tar.gz"
+    sha256 = "05039f1f7aa659bfea17f18a53e0ddee7589310a53fe93260d165eb8cbb075ef"
+    url = "https://github.com/nsiccha/Glib_jll.jl/releases/download/dogfood-Glib-v2.90.301/Glib.v2.90.301.x86_64-w64-mingw32.tar.gz"
